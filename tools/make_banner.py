@@ -68,7 +68,7 @@ text = [
     f'<text x="64" y="276" font-family="{SANS}" font-size="16" fill="{MUTED}">Neuromorphic chips and software for always-on sensing at the edge</text>',
 ]
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-       f'aria-label="MorphoNerva. Computing that wakes up when the world changes. Animation: sensor events flow into a grid of spiking neurons, which light up only when an event arrives.">'
+       f'aria-label="MorphoNerva. Computing that wakes up when the world changes. Animation: sensor events flow into a grid of spiking neurons, which light up as events arrive.">'
        f'<title>MorphoNerva</title><style>{"".join(css)}</style>'
        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{INK}"/><stop offset="1" stop-color="{INK2}"/></linearGradient></defs>'
        f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>' + "".join(body) + "".join(text) + "</svg>\n")

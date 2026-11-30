@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="MorphoNerva. Computing that wakes up when the world changes. Animation: sensor events flow into a grid of spiking neurons, which light up only when an event arrives."><title>MorphoNerva</title><style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="MorphoNerva. Computing that wakes up when the world changes. Animation: sensor events flow into a grid of spiking neurons, which light up as events arrive."><title>MorphoNerva</title><style>
 .ev{opacity:0} .nf{opacity:0}
 @keyframes travel{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}30%{opacity:1;transform:translate(var(--tx),var(--ty))}32%{opacity:0;transform:translate(var(--tx),var(--ty))}100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
 @keyframes flash{0%,29%{opacity:0}32%{opacity:1}50%{opacity:0}100%{opacity:0}}
