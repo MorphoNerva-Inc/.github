@@ -26,7 +26,7 @@ Most sensors spend most of their time watching nothing happen. Conventional proc
 
 **Where it matters:** machines and infrastructure, remote and harsh places, and vision and robotics.
 
-**Where we are:** we're building our first prototype core. We'll publish performance numbers only after we've measured them on our own hardware.
+**Where we are:** Prototype 0, our first digital core, is in design and simulation, with checks against a reference model underway. FPGA prototyping comes next. We'll publish performance numbers only after measuring them on our own hardware.
 
 ## Get in touch
 
