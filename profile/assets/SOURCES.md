@@ -30,3 +30,4 @@ textbook models and synthetic data, **not measured results**.
 | `hero.jpg` | Banner collage of four public-domain photos listed above (`darpa-synapse-board`, `cajal-purkinje-cell`, `nasa-hubble-spectrograph`, `noaa-buoy-service`) with a dark overlay and the wordmark | Composed with Pillow from the listed sources |
 | `evidence-ladder-*.svg`, `verification-flow-*.svg`, `roadmap-*.svg` | Diagrams | `tools/make_figures.py` |
 | `event-driven-*.svg`, `activity-scaling-*.svg`, `spiking-neuron-*.svg`, `sparse-raster-*.svg`, `platform-*.svg` | Illustrations from textbook models and synthetic data | Original 2026-11 profile figures |
+| `org-logo.svg`, `org-lockup-dark.svg`, `org-avatar-512.png` | MorphoNerva Triskelion mark, dark wordmark lockup (no tagline), and 512 px transparent org avatar | AI-assisted concept redrawn as original vector SVG and PNG derivative by MorphoNerva, Inc. |
