@@ -2,8 +2,10 @@
 
 Writes a light and a dark version of each figure into profile/assets/:
 
-  hero-{light,dark}.svg            Fig. 01  event wavefronts crossing a stylised tile array, with the
+  hero-{light,dark}.svg            Fig. 01  event spikes flowing sensor -> chip -> output, with the
                                             Triskelion mark and the headline. Illustration, synthetic.
+  frames-vs-events-{light,dark}.svg  Fig. 02  fixed-rate frames against sparse events.
+  cards-{light,dark}.svg                    three capability cards.
   two-clocks-{light,dark}.svg      Fig. 02  one neuron, two clocks: a fixed-rate sample clock against
                                             sparse input events and a textbook leaky integrate-and-fire
                                             membrane trace. Illustration, synthetic input.
@@ -108,83 +110,211 @@ REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 # ---------------------------------------------------------------- Fig. 01 hero
 
 def hero(theme):
+    """Sensor -> chip -> output. Event spikes leave a synthetic sensor, cross to a tile array, and a
+    result leaves only when something happened. Everything else stays dark."""
     c = THEMES[theme]
-    W, H, CYCLE = 1280, 440, 9.0
-    rng = random.Random(2026)
+    W, H, CYCLE = 1280, 510, 7.0
     out = [svg_open(W, H, "MorphoNerva: compute that waits for change.",
-                    "Animated illustration. Event wavefronts cross a stylised array of tiles; only the tiles a "
-                    "wavefront touches light up, then settle, so most of the array stays dark. Synthetic activity, "
-                    "not measured data. The MorphoNerva Triskelion mark sits beside the headline.")]
-    out.append(frame(W, H, c, "FIG. 01 · EVENT WAVEFRONT · TILE ARRAY", "ILLUSTRATION · SYNTHETIC · NOT MEASURED"))
+                    "Animated illustration. A moving object triggers a few pixels of a sensor. Those event spikes "
+                    "travel to a stylised tile array, only the tiles they reach light up, and a single output pulse "
+                    "leaves. Between events everything is dark. Synthetic activity, not measured data. The "
+                    "MorphoNerva Triskelion mark sits beside the headline.")]
+    out.append(frame(W, H, c, "FIG. 01 · SENSOR → CHIP → OUTPUT", "ILLUSTRATION · SYNTHETIC · NOT MEASURED"))
+    out.append(mark("h", 48, 52, 64))
+    out.append(f'<text x="122" y="94" font-family="{SERIF}" font-size="28" font-weight="500" fill="{c["text"]}">MorphoNerva</text>\n')
+    out.append(f'<text x="1232" y="94" text-anchor="end" font-family="{MONO}" font-size="12.5" letter-spacing="1.6" '
+               f'fill="{c["amber"]}">NEUROMORPHIC COMPUTING · PROTOTYPE 0</text>\n')
+    out.append(f'<text x="48" y="178" font-family="{SERIF}" font-size="60" font-weight="500" fill="{c["text"]}">'
+               f'Compute that waits for change.</text>\n')
+    out.append(f'<text font-family="{SANS}" font-size="17" fill="{c["muted"]}">'
+               f'<tspan x="50" y="212">A neuromorphic processor core and the software to program it, for always-on sensing '
+               f'where power, heat and bandwidth are the limits.</tspan></text>\n')
 
-    # Left column: mark, wordmark, eyebrow, headline, lead.
-    out.append(mark("h", 48, 64, 76))
-    out.append(f'<text x="136" y="113" font-family="{SERIF}" font-size="34" font-weight="500" fill="{c["text"]}">'
-               f'MorphoNerva</text>\n')
-    out.append(f'<text x="50" y="186" font-family="{MONO}" font-size="12.5" letter-spacing="1.6" fill="{c["amber"]}">'
-               f'NEUROMORPHIC COMPUTING · PROTOTYPE 0</text>\n')
-    out.append(f'<text font-family="{SERIF}" font-size="52" font-weight="500" fill="{c["text"]}">'
-               f'<tspan x="48" y="246">Compute that waits</tspan><tspan x="48" y="306">for change.</tspan></text>\n')
-    out.append(f'<text font-family="{SANS}" font-size="16.5" fill="{c["muted"]}">'
-               f'<tspan x="50" y="350">A neuromorphic processor core and the software to program it,</tspan>'
-               f'<tspan x="50" y="374">for always-on sensing where power, heat and bandwidth are the limits.</tspan></text>\n')
-    out.append(f'<line x1="50" y1="398" x2="560" y2="398" stroke="{c["border"]}"/>\n')
-    out.append(f'<text x="50" y="418" font-family="{MONO}" font-size="11" fill="{c["muted"]}">'
-               f'In development: checked in simulation, FPGA prototype next.</text>\n')
+    top, bot = 250, 462
+    out.append(f'<line x1="48" y1="232" x2="1232" y2="232" stroke="{c["border"]}"/>\n')
+    for x, label in ((48, "1 · SENSE"), (520, "2 · COMPUTE"), (992, "3 · ACT")):
+        out.append(f'<text x="{x}" y="{top - 2}" font-family="{MONO}" font-size="11" letter-spacing="1.4" '
+                   f'fill="{c["muted"]}">{label}</text>\n')
+    top += 28
 
-    # Right: isometric tile array.
-    N, s = 13, 25.0
-    ox, oy = 940, 104
-    iso = lambda i, j: (ox + (i - j) * 0.866 * s, oy + (i + j) * 0.5 * s)
-    kq = 0.42 * s
+    # Sensor: 14 x 7 pixel grid with four short bursts of events.
+    sx0, sy0, ps, pg = 48, top, 17, 3
+    cols, rows = 14, 7
+    pix = lambda i, j: (sx0 + i * (ps + pg), sy0 + j * (ps + pg))
+    out.append(f'<g fill="{c["tile"]}" stroke="{c["tile_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{pix(i, j)[0]}" y="{pix(i, j)[1]}" width="{ps}" height="{ps}"/>'
+                         for j in range(rows) for i in range(cols)) + "</g>\n")
+    bursts = [(0.3, [(1, 5), (2, 4), (3, 4)]), (1.7, [(5, 3), (6, 3), (6, 2)]),
+              (3.6, [(9, 2), (10, 1), (10, 2), (11, 1)]), (5.2, [(12, 4), (12, 3)])]
+    lit_px, packets, tile_hits, outs = [], [], [], []
+    lanes = [top + 36, top + 76, top + 116]
+    for b, (t0, cells) in enumerate(bursts):
+        for n, (i, j) in enumerate(cells):
+            lit_px.append((i, j, t0 + n * 0.08))
+        for n in range(len(cells)):
+            packets.append((lanes[(b + n) % 3], t0 + 0.1 + n * 0.12))
+        tile_hits.append((b, t0 + 1.15))
+        outs.append(t0 + 1.9)
+    out.append(f'<g class="px" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{pix(i, j)[0]}" y="{pix(i, j)[1]}" width="{ps}" height="{ps}" '
+                         f'style="animation-delay:{t - CYCLE:.2f}s"/>' for i, j, t in lit_px) + "</g>\n")
+    sw = cols * (ps + pg) - pg
+    out.append(f'<text x="{sx0}" y="{bot + 14}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">'
+               f'only pixels that see change send a spike</text>\n')
 
-    def tile(i, j):
-        x, y = iso(i, j)
-        return f"{x:.1f},{y - kq:.1f} {x + kq * 1.732:.1f},{y:.1f} {x:.1f},{y + kq:.1f} {x - kq * 1.732:.1f},{y:.1f}"
+    # Chip: 12 x 6 tile array; hit tiles light after the packets arrive.
+    cx0, cy0, ts, tg = 520, top, 24, 4
+    ccols, crows = 12, 6
+    til = lambda i, j: (cx0 + i * (ts + tg), cy0 + j * (ts + tg))
+    cw = ccols * (ts + tg) - tg
+    chp = 14
+    out.append(f'<rect x="{cx0 - chp}" y="{cy0 - chp}" width="{cw + 2 * chp}" height="{crows * (ts + tg) - tg + 2 * chp}" '
+               f'fill="{c["surface"]}" stroke="{c["strong"]}"/>\n')
+    out.append(f'<g fill="{c["tile"]}" stroke="{c["tile_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{til(i, j)[0]}" y="{til(i, j)[1]}" width="{ts}" height="{ts}"/>'
+                         for j in range(crows) for i in range(ccols)) + "</g>\n")
+    hit_sets = [[(1, 4), (2, 4), (2, 3)], [(4, 2), (5, 2), (5, 1), (6, 2)],
+                [(7, 1), (8, 1), (8, 2), (9, 1), (8, 0)], [(10, 3), (10, 4), (11, 3)]]
+    flashes = []
+    for (b, t), cells in zip(tile_hits, hit_sets):
+        for n, (i, j) in enumerate(cells):
+            flashes.append((i, j, t + n * 0.1))
+    out.append(f'<g class="tl" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{til(i, j)[0]}" y="{til(i, j)[1]}" width="{ts}" height="{ts}" '
+                         f'style="animation-delay:{t - CYCLE:.2f}s"/>' for i, j, t in flashes) + "</g>\n")
+    out.append(f'<text x="{cx0 - chp}" y="{bot + 14}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">'
+               f'only tiles that receive a spike do work</text>\n')
 
-    out.append(f'<g fill="{c["tile"]}" stroke="{c["tile_edge"]}" stroke-width="0.7">')
-    out.append("".join(f'<polygon points="{tile(i, j)}"/>' for j in range(N) for i in range(N)))
-    out.append("</g>\n")
+    # Spike packets sensor -> chip.
+    lx0, lx1 = sx0 + sw + 22, cx0 - chp - 10
+    for y in lanes:
+        out.append(f'<line x1="{lx0}" y1="{y}" x2="{lx1}" y2="{y}" stroke="{c["border"]}" stroke-dasharray="2 5"/>')
+    out.append("\n")
+    out.append("".join(f'<rect class="pk" x="{lx0}" y="{y - 4}" width="12" height="8" rx="2" fill="{c["hot"]}" '
+                       f'style="--dx:{lx1 - lx0 - 12}px;animation-delay:{t - CYCLE:.2f}s"/>' for y, t in packets) + "\n")
 
-    # Three wavefronts per cycle, each from its own origin. A tile on the wavefront lights with p=0.3.
-    waves = [((3, 4), 0.2), ((10, 8), 3.2), ((5, 11), 6.1)]
-    speed = 0.16  # seconds per tile of distance
-    flashes, rings, static_lit = [], [], set()
-    for w_idx, ((oi, oj), t0) in enumerate(waves):
-        cx, cy = iso(oi, oj)
-        rings.append((cx, cy, t0))
-        for j in range(N):
-            for i in range(N):
-                d = math.hypot(i - oi, j - oj)
-                if d > 7.5 or rng.random() > 0.3:
-                    continue
-                t = (t0 + d * speed) % CYCLE
-                flashes.append((i, j, t))
-                if w_idx == 0 and 2.0 < d < 3.6:
-                    static_lit.add((i, j))
-    out.append(f'<g class="lit" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">')
-    out.append("".join(f'<polygon points="{tile(i, j)}" style="animation-delay:{t - CYCLE:.2f}s"/>'
-                       for i, j, t in flashes))
-    out.append("</g>\n")
-    out.append(f'<g class="still" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">')
-    out.append("".join(f'<polygon points="{tile(i, j)}"/>' for i, j in sorted(static_lit)))
-    out.append("</g>\n")
-    out.append(f'<g fill="none" stroke="{c["cool"]}" stroke-width="1.1">')
-    for cx, cy, t0 in rings:
-        out.append(f'<ellipse class="ring" cx="{cx:.1f}" cy="{cy:.1f}" rx="{1.2247 * s:.1f}" ry="{0.7071 * s:.1f}" '
-                   f'style="animation-delay:{t0 - CYCLE:.2f}s"/>')
-    out.append("</g>\n")
-    out.append(f'<text x="{W - 24}" y="{H - 22}" text-anchor="end" font-family="{MONO}" font-size="11" '
-               f'fill="{c["muted"]}">lit tiles compute, then settle · most of the array stays dark</text>\n')
+    # Output panel: quiet baseline, one result pulse per burst.
+    ox0, ox1 = 992, 1232
+    oy = top + 78
+    out.append(f'<rect x="{ox0}" y="{top - 14}" width="{ox1 - ox0}" height="{crows * (ts + tg) - tg + 28}" '
+               f'fill="{c["surface"]}" stroke="{c["strong"]}"/>\n')
+    out.append(f'<line x1="{ox0 + 16}" y1="{oy + 36}" x2="{ox1 - 16}" y2="{oy + 36}" stroke="{c["strong"]}" stroke-width="1.4"/>\n')
+    olx0, olx1 = cx0 + cw + chp + 12, ox0 - 12
+    out.append(f'<line x1="{olx0}" y1="{oy}" x2="{olx1}" y2="{oy}" stroke="{c["border"]}" stroke-dasharray="2 5"/>\n')
+    out.append("".join(f'<rect class="pk" x="{olx0}" y="{oy - 4}" width="12" height="8" rx="2" fill="{c["cool"]}" '
+                       f'style="--dx:{olx1 - olx0 - 12}px;animation-delay:{t - 0.5 - CYCLE:.2f}s"/>' for t in outs) + "\n")
+    out.append(f'<g class="pl" fill="none" stroke="{c["cool"]}" stroke-width="2.4" stroke-linejoin="round">'
+               + "".join(f'<path d="M{ox0 + 46},{oy + 36} l8,-44 l8,44" style="animation-delay:{t - CYCLE:.2f}s"/>'
+                         for t in outs) + "</g>\n")
+    out.append(f'<text x="{ox0}" y="{bot + 14}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">'
+               f'a result leaves, then quiet again</text>\n')
+
+    # Reduced-motion frame: one burst in flight.
+    still_px = [(i, j) for i, j, _ in lit_px[3:6]]
+    still_tl = [(i, j) for i, j, _ in flashes[3:7]]
+    out.append(f'<g class="still" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{pix(i, j)[0]}" y="{pix(i, j)[1]}" width="{ps}" height="{ps}"/>' for i, j in still_px)
+               + "".join(f'<rect x="{til(i, j)[0]}" y="{til(i, j)[1]}" width="{ts}" height="{ts}"/>' for i, j in still_tl)
+               + "</g>\n")
+    out.append(f'<path class="still" d="M{ox0 + 46},{oy + 36} l8,-44 l8,44" fill="none" stroke="{c["cool"]}" stroke-width="2.4"/>\n')
 
     out.append(f"<style>{MARK_CSS}"
-               f".lit polygon{{opacity:0;animation:flash {CYCLE}s linear infinite}}"
+               f".px rect,.tl rect{{opacity:0;animation:flash {CYCLE}s linear infinite}}"
+               f".pk{{opacity:0;animation:pk {CYCLE}s linear infinite}}"
+               f".pl path{{opacity:0;animation:pulse {CYCLE}s linear infinite}}"
                f".still{{display:none}}"
-               f".ring{{opacity:0;transform-box:fill-box;transform-origin:center;animation:ring {CYCLE}s ease-out infinite}}"
-               f"@keyframes flash{{0%{{opacity:1}}5%{{opacity:.85}}10%{{opacity:0}}100%{{opacity:0}}}}"
-               f"@keyframes ring{{0%{{opacity:.9;transform:scale(.4)}}24%{{opacity:0;transform:scale(6.2)}}100%{{opacity:0;transform:scale(6.2)}}}}"
+               f"@keyframes flash{{0%{{opacity:1}}4%{{opacity:.9}}12%{{opacity:0}}100%{{opacity:0}}}}"
+               f"@keyframes pk{{0%{{opacity:0;transform:translateX(0)}}1%{{opacity:1}}10%{{opacity:1;transform:translateX(var(--dx))}}11%{{opacity:0;transform:translateX(var(--dx))}}100%{{opacity:0}}}}"
+               f"@keyframes pulse{{0%{{opacity:1}}6%{{opacity:1}}16%{{opacity:0}}100%{{opacity:0}}}}"
                f"@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.still{{display:inline}}}}"
                f"</style>\n</svg>\n")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- Fig. 02 frames vs events
+
+def frames_vs_events(theme):
+    """Left: a frame sensor reads every pixel every tick. Right: an event sensor sends only changes."""
+    c = THEMES[theme]
+    W, H, CYCLE = 1280, 364, 6.0
+    out = [svg_open(W, H, "Frames versus events",
+                    "Animated illustration. A frame-based sensor sends every pixel on every tick, so its whole "
+                    "grid blinks at a fixed rate. An event-based sensor sends a spike only for the few pixels "
+                    "where something moved, so most of its grid stays dark. Synthetic activity, not measured data.")]
+    out.append(frame(W, H, c, "FIG. 02 · FRAMES VS EVENTS", "ILLUSTRATION · SYNTHETIC · NOT MEASURED"))
+    cols, rows, ps, pg = 16, 8, 20, 4
+    rng = random.Random(11)
+    for px0, head, sub in ((48, "Fixed-rate frames", "every pixel, every tick"),
+                           (680, "Events", "only pixels that changed")):
+        out.append(f'<text x="{px0}" y="68" font-family="{SERIF}" font-size="24" font-weight="500" fill="{c["text"]}">{head}</text>'
+                   f'<text x="{px0}" y="90" font-family="{MONO}" font-size="11.5" fill="{c["muted"]}">{sub}</text>\n')
+    gy = 112
+    cell = lambda x0, i, j: (x0 + i * (ps + pg), gy + j * (ps + pg))
+    gw, gh = cols * (ps + pg) - pg, rows * (ps + pg) - pg
+    for x0 in (48, 680):
+        out.append(f'<g fill="{c["tile"]}" stroke="{c["tile_edge"]}" stroke-width="0.7">'
+                   + "".join(f'<rect x="{cell(x0, i, j)[0]}" y="{cell(x0, i, j)[1]}" width="{ps}" height="{ps}"/>'
+                             for j in range(rows) for i in range(cols)) + "</g>\n")
+    out.append(f'<g class="fr" fill="{c["strong"]}">'
+               + "".join(f'<rect x="48" y="{gy}" width="{gw}" height="{gh}" style="animation-delay:{k * CYCLE / 4 - CYCLE:.2f}s"/>'
+                         for k in range(4)) + "</g>\n")
+    ev = []
+    for k in range(12):
+        for j in rng.sample(range(2, 6), 2):
+            ev.append((2 + k, j, k * CYCLE / 12))
+    out.append(f'<g class="ev" fill="{c["hot"]}" stroke="{c["hot_edge"]}" stroke-width="0.7">'
+               + "".join(f'<rect x="{cell(680, i, j)[0]}" y="{cell(680, i, j)[1]}" width="{ps}" height="{ps}" '
+                         f'style="animation-delay:{t - CYCLE:.2f}s"/>' for i, j, t in ev) + "</g>\n")
+    out.append(f'<text x="48" y="{gy + gh + 34}" font-family="{SANS}" font-size="14" fill="{c["muted"]}">'
+               f'Work scales with the size of the sensor, whatever happens.</text>'
+               f'<text x="680" y="{gy + gh + 34}" font-family="{SANS}" font-size="14" fill="{c["muted"]}">'
+               f'Work scales with how much changes.</text>\n')
+    out.append(f'<g class="still" fill="{c["strong"]}" opacity="0.55"><rect x="48" y="{gy}" width="{gw}" height="{gh}"/></g>'
+               f'<g class="still" fill="{c["hot"]}">'
+               + "".join(f'<rect x="{cell(680, i, j)[0]}" y="{cell(680, i, j)[1]}" width="{ps}" height="{ps}"/>' for i, j, _ in ev[8:12])
+               + "</g>\n")
+    out.append(f"<style>.fr rect{{opacity:0;animation:blink {CYCLE}s steps(1,end) infinite}}"
+               f".ev rect{{opacity:0;animation:flash {CYCLE}s linear infinite}}.still{{display:none}}"
+               f"@keyframes blink{{0%{{opacity:.55}}8%{{opacity:.55}}9%{{opacity:0}}100%{{opacity:0}}}}"
+               f"@keyframes flash{{0%{{opacity:1}}6%{{opacity:.9}}20%{{opacity:0}}100%{{opacity:0}}}}"
+               f"@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.still{{display:inline}}}}"
+               f"</style>\n</svg>\n")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- Capability cards
+
+def cards(theme):
+    c = THEMES[theme]
+    W, H = 1280, 250
+    out = [svg_open(W, H, "Three things we build",
+                    "Three cards. An event-driven core that works only on change; OmniSim, a reference simulator "
+                    "the hardware is checked against; and OmniSDK, tools that bring a model from common frameworks "
+                    "through the open NIR format onto the core. All in development.")]
+    out.append(frame(W, H, c, "FIG. 04 · WHAT WE BUILD", "CONCEPTUAL · IN DEVELOPMENT"))
+    data = [("Event-driven core", "Works when inputs change, idles when they do not. FPGA first, custom silicon as the goal.", c["amber"], "IN DESIGN"),
+            ("Reference simulator", "OmniSim: the model our hardware is checked against, step by step.", c["violet"], "IN DEVELOPMENT"),
+            ("Open toolchain", "OmniSDK: from common frameworks through the open NIR format onto the core.", c["teal"], "IN DEVELOPMENT")]
+    cw, gap, y0, ch = 380, 22, 56, 164
+    for n, (title, body, col, status) in enumerate(data):
+        x = 48 + n * (cw + gap)
+        out.append(f'<rect x="{x}" y="{y0}" width="{cw}" height="{ch}" fill="{c["surface"]}" stroke="{c["strong"]}"/>'
+                   f'<rect class="bar" x="{x}" y="{y0}" width="{cw}" height="4" fill="{col}" style="animation-delay:{n * 1.3:.1f}s"/>'
+                   f'<text x="{x + 20}" y="{y0 + 44}" font-family="{SERIF}" font-size="25" font-weight="500" fill="{c["text"]}">{title}</text>')
+        lines, cur = [], ""
+        for w in body.split():
+            if len(cur) + len(w) > 40:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        lines.append(cur)
+        out.append(f'<text font-family="{SANS}" font-size="15" fill="{c["muted"]}">'
+                   + "".join(f'<tspan x="{x + 20}" y="{y0 + 76 + 22 * k}">{esc(ln)}</tspan>' for k, ln in enumerate(lines)) + "</text>")
+        out.append(f'<text x="{x + 20}" y="{y0 + ch - 18}" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{col}">{status}</text>\n')
+    out.append("<style>.bar{animation:sweep 6s ease-in-out infinite}"
+               "@keyframes sweep{0%,100%{opacity:.45}50%{opacity:1}}"
+               "@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>\n</svg>\n")
     return "".join(out)
 
 
@@ -218,7 +348,7 @@ def two_clocks(theme):
                     "sparse input events. Bottom: the membrane potential of a textbook leaky integrate-and-fire "
                     "neuron, which rises with each event, leaks back between them and emits a spike when it "
                     "crosses the threshold. Synthetic input, not measured data.")]
-    out.append(frame(W, H, c, "FIG. 02 · ONE NEURON, TWO CLOCKS", "ILLUSTRATION · TEXTBOOK LIF · SYNTHETIC INPUT"))
+    out.append(frame(W, H, c, "FIG. 03 · ONE NEURON, TWO CLOCKS", "ILLUSTRATION · TEXTBOOK LIF · SYNTHETIC INPUT"))
     lab = lambda y, a, b: (f'<text x="40" y="{y - 4}" font-family="{SANS}" font-size="14" font-weight="600" '
                            f'fill="{c["text"]}">{a}</text><text x="40" y="{y + 14}" font-family="{MONO}" '
                            f'font-size="10.5" fill="{c["muted"]}">{b}</text>\n')
@@ -275,7 +405,7 @@ def platform_flow(theme):
                     "Conceptual block diagram. A model from a common framework is exported to the open NIR graph "
                     "format, OmniSDK brings it onto the MorphoNerva core, and OmniSim is the reference simulator the "
                     "core is checked against. Block level only; all parts are in development.")]
-    out.append(frame(W, H, c, "FIG. 03 · FROM MODEL TO CORE", "CONCEPTUAL · BLOCK LEVEL · IN DEVELOPMENT"))
+    out.append(frame(W, H, c, "FIG. 05 · FROM MODEL TO CORE", "CONCEPTUAL · BLOCK LEVEL · IN DEVELOPMENT"))
     bw, bh, y = 220, 92, 74
     boxes = [
         (40, "Your model", "common frameworks", c["muted"]),
@@ -338,7 +468,7 @@ def evidence_ladder(theme):
                     "synthesis (started, early estimates not published), board measurement (next, FPGA prototype "
                     "planned) and deployed silicon (goal). Performance numbers are published only after measurement "
                     "on our own hardware.")]
-    out.append(frame(W, H, c, "FIG. 04 · EVIDENCE LADDER", "STATUS · NO PERFORMANCE NUMBERS UNTIL MEASURED"))
+    out.append(frame(W, H, c, "FIG. 06 · EVIDENCE LADDER", "STATUS · NO PERFORMANCE NUMBERS UNTIL MEASURED"))
     x0, dx, y = 120, 260, 96
     out.append(f'<line x1="{x0}" y1="{y}" x2="{x0 + 4 * dx}" y2="{y}" stroke="{c["border"]}" stroke-width="2"/>\n')
     out.append(f'<line class="prog" x1="{x0}" y1="{y}" x2="{x0 + 2 * dx}" y2="{y}" stroke="{c["teal"]}" '
@@ -379,7 +509,7 @@ def mark_animated(theme):
 
 
 def main():
-    figures = {"hero": hero, "two-clocks": two_clocks, "platform-flow": platform_flow,
+    figures = {"hero": hero, "frames-vs-events": frames_vs_events, "cards": cards, "two-clocks": two_clocks, "platform-flow": platform_flow,
                "evidence-status": evidence_ladder, "mark-animated": mark_animated}
     for name, fn in figures.items():
         for theme in THEMES:
