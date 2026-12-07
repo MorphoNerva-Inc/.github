@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/hero-light.svg">
-    <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/hero-light.svg" width="100%" alt="MorphoNerva, with the Triskelion mark: compute that waits for change. A neuromorphic processor core and the software to program it, for always-on sensing where power, heat and bandwidth are the limits. Animation: event wavefronts cross a stylised tile array and only the tiles they touch light up. Illustration, synthetic activity, not measured data.">
+    <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/hero-light.svg" width="100%" alt="MorphoNerva, with the Triskelion mark: compute that waits for change. Animation: a few sensor pixels see a change and send spikes; the spikes reach a tile array where only the tiles they touch light up, and one result leaves. Illustration, synthetic activity, not measured data.">
   </picture>
 </a>
 
@@ -18,6 +18,11 @@
   <a href="https://morphonerva-inc.github.io/docs/">Docs</a>
 </p>
 
+<h3 align="center">Most sensors watch nothing happen. We build the processor that only works when something does.</h3>
+
+<p align="center"><a href="https://morphonerva-inc.github.io/contact/"><b>Tell us your sensing problem →</b></a> &nbsp;·&nbsp; <a href="https://morphonerva-inc.github.io"><b>Visit the website →</b></a></p>
+
+
 ## Most sensors watch nothing happen
 
 Always-on devices sample and process at a fixed rate, through hours of quiet rooms, healthy machines and empty skies. On a battery, a buoy or a satellite, that wasted work is the limit. Doing the same work faster doesn't help a device with a fixed energy budget. Doing less work does.
@@ -25,14 +30,29 @@ Always-on devices sample and process at a fixed rate, through hours of quiet roo
 **MorphoNerva, Inc.** is building neuromorphic computing for always-on sensing at the edge: a processor core that works when its inputs change and stays quiet when they don't, and the software to program it.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/frames-vs-events-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/frames-vs-events-light.svg">
+  <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/frames-vs-events-light.svg" width="100%" alt="Frames versus events. A frame-based sensor sends every pixel on every tick; an event-based sensor sends a spike only for the few pixels where something moved. Illustration, synthetic activity, not measured data.">
+</picture>
+
+<sub>Fig. 02. Fixed-rate frames against events. Illustration, synthetic activity. Not measured data.</sub>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/two-clocks-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/two-clocks-light.svg">
   <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/two-clocks-light.svg" width="100%" alt="One neuron, two clocks. A fixed-rate sample clock does work on every tick. Sparse input events arrive only when something changes; a textbook leaky integrate-and-fire neuron rises with each event, leaks back between them and spikes when it crosses the threshold. Illustration, synthetic input, not measured data.">
 </picture>
 
-<sub>Fig. 02. The same scene, two ways to spend work. Illustration: textbook leaky integrate-and-fire neuron, synthetic input (seed 7). Not measured data.</sub>
+<sub>Fig. 03. The same scene, two ways to spend work. Illustration: textbook leaky integrate-and-fire neuron, synthetic input (seed 7). Not measured data.</sub>
 
 ## What we build
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/cards-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/cards-light.svg">
+  <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/cards-light.svg" width="100%" alt="Three cards. An event-driven core that works only on change; OmniSim, a reference simulator the hardware is checked against; and OmniSDK, tools that bring a model from common frameworks through the open NIR format onto the core. All in development.">
+</picture>
+
 
 | Component | Role | Status |
 |---|---|---|
@@ -46,7 +66,7 @@ Always-on devices sample and process at a fixed rate, through hours of quiet roo
   <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/platform-flow-light.svg" width="100%" alt="From model to core: your model from a common framework, then the open NIR graph, then OmniSDK, then the MorphoNerva core. OmniSim is the reference simulator the core is checked against. Neuromorphic first, heterogeneous-ready. Conceptual block diagram.">
 </picture>
 
-<sub>Fig. 03. Conceptual, block level. Neuromorphic first, heterogeneous-ready: the platform is designed so other kinds of processors can work alongside the core later. More on the <a href="https://morphonerva-inc.github.io/platform/">Platform</a> page.</sub>
+<sub>Fig. 05. Conceptual, block level. Neuromorphic first, heterogeneous-ready: the platform is designed so other kinds of processors can work alongside the core later. More on the <a href="https://morphonerva-inc.github.io/platform/">Platform</a> page.</sub>
 
 **Where it matters:** machine health on pumps, fans and turbines · buoys, field stations and remote instruments on tight power budgets · event cameras for gesture and motion · small robots and drones · always-on listening for wake words and acoustic events.
 

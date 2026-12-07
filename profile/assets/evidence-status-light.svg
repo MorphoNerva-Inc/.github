@@ -3,7 +3,7 @@
 <desc id="d">Five kinds of evidence, left to right: simulation (in progress), verification (in progress), synthesis (started, early estimates not published), board measurement (next, FPGA prototype planned) and deployed silicon (goal). Performance numbers are published only after measurement on our own hardware.</desc>
 <rect width="1280" height="250" fill="#f4f0e6"/>
 <rect x="8.5" y="8.5" width="1263" height="233" fill="none" stroke="#d6cfbd"/>
-<text x="24" y="30" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="#4a463c">FIG. 04 · EVIDENCE LADDER</text>
+<text x="24" y="30" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="#4a463c">FIG. 06 · EVIDENCE LADDER</text>
 <text x="1256" y="30" text-anchor="end" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="#4a463c">STATUS · NO PERFORMANCE NUMBERS UNTIL MEASURED</text>
 <line x1="120" y1="96" x2="1160" y2="96" stroke="#d6cfbd" stroke-width="2"/>
 <line class="prog" x1="120" y1="96" x2="640" y2="96" stroke="#1c6a62" stroke-width="3" stroke-dasharray="520" stroke-dashoffset="0"/>
