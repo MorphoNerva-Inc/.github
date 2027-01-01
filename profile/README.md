@@ -75,14 +75,14 @@ Always-on devices sample and process at a fixed rate, through hours of quiet roo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/evidence-status-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/evidence-status-light.svg">
-  <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/evidence-status-light.svg" width="100%" alt="Where the core stands today. Simulation: in progress, Prototype 0 checked on synthetic tasks. Verification: in progress, RTL compared against the reference model. Synthesis: started, early estimates only, not published. Board measurement: next, FPGA prototype planned. Deployed silicon: goal.">
+  <img src="https://raw.githubusercontent.com/MorphoNerva-Inc/.github/main/profile/assets/evidence-status-light.svg" width="100%" alt="Where the core stands today. Simulation: in progress, Prototype 0 checked on synthetic tasks. Verification: in progress, RTL compared against the reference model. Synthesis: complete, timing met, not published as numbers. Board measurement: measured on the FPGA prototype, Dec 26–27 2026 (spoken-digit test set). Deployed silicon: goal.">
 </picture>
 
 Each step is a different kind of evidence, and every figure we publish says which kind it is. **We publish performance numbers only after we've measured them on our own hardware.**
 
 | Label | Meaning |
 |---|---|
-| **Measured** | Measured on our own hardware, with receipts. Nothing we've published carries this label yet. |
+| **Measured** | Measured on our own hardware, with receipts: energy per decision on the FPGA prototype — 8.448 mJ at the reference configuration, 5.149 mJ (−39.1 %) and 4.390 mJ (−48.0 %) at the two wider configurations — for our spoken-digit recognition model on its full test set (2,264 samples, all exact), SOM rail only, on-board INA260, Dec 26–27 2026; savings confirmed on a repeat run. Nothing else we've published carries this label. |
 | **Simulated** | Produced by running a model with a fixed seed. |
 | **Synthetic** | Made-up example data, generated to show a behaviour. |
 | **Conceptual** | A diagram of an idea or structure; not a real layout, floorplan or RTL. |

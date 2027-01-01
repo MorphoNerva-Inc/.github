@@ -460,27 +460,28 @@ def evidence_ladder(theme):
     W, H = 1280, 250
     stages = [("Simulation", "In progress", "Prototype 0 checked on", "synthetic tasks", 2),
               ("Verification", "In progress", "RTL compared against", "the reference model", 2),
-              ("Synthesis", "Started", "early estimates only,", "not published", 1),
-              ("Board measurement", "Next", "FPGA prototype", "planned", 0),
+              ("Synthesis", "Complete", "timing met, not published", "as numbers", 2),
+              ("Board measurement", "Measured", "on the FPGA prototype,", "Dec 2026", 2),
               ("Deployed silicon", "Goal", "custom silicon", "", 0)]
     out = [svg_open(W, H, "Where the core stands today",
                     "Five kinds of evidence, left to right: simulation (in progress), verification (in progress), "
-                    "synthesis (started, early estimates not published), board measurement (next, FPGA prototype "
-                    "planned) and deployed silicon (goal). Performance numbers are published only after measurement "
-                    "on our own hardware.")]
-    out.append(frame(W, H, c, "FIG. 06 · EVIDENCE LADDER", "STATUS · NO PERFORMANCE NUMBERS UNTIL MEASURED"))
+                    "synthesis (complete, timing met, not published as numbers), board measurement (measured on "
+                    "the FPGA prototype, Dec 2026) and deployed silicon (goal). Performance numbers are published "
+                    "only after measurement on our own hardware.")]
+    out.append(frame(W, H, c, "FIG. 06 · EVIDENCE LADDER", "STATUS · PUBLISHED ONLY AFTER MEASUREMENT ON OUR HARDWARE"))
     x0, dx, y = 120, 260, 96
     out.append(f'<line x1="{x0}" y1="{y}" x2="{x0 + 4 * dx}" y2="{y}" stroke="{c["border"]}" stroke-width="2"/>\n')
-    out.append(f'<line class="prog" x1="{x0}" y1="{y}" x2="{x0 + 2 * dx}" y2="{y}" stroke="{c["teal"]}" '
-               f'stroke-width="3" stroke-dasharray="{2 * dx}" stroke-dashoffset="0"/>\n')
+    now = max(i for i, (_, _, _, _, level) in enumerate(stages) if level >= 1)
+    out.append(f'<line class="prog" x1="{x0}" y1="{y}" x2="{x0 + now * dx}" y2="{y}" stroke="{c["teal"]}" '
+               f'stroke-width="3" stroke-dasharray="{now * dx}" stroke-dashoffset="0"/>')
     for i, (name, status, l1, l2, level) in enumerate(stages):
         x = x0 + i * dx
         col = c["teal"] if level == 2 else (c["amber"] if level == 1 else c["strong"])
         fill = col if level == 2 else c["bg"]
         out.append(f'<circle cx="{x}" cy="{y}" r="11" fill="{fill}" stroke="{col}" stroke-width="2.5"/>')
-        if level == 1:
+        if i == now:
             out.append(f'<path d="M{x},{y - 11} A11 11 0 0 1 {x},{y + 11} Z" fill="{col}"/>')
-            out.append(f'<circle class="now" cx="{x}" cy="{y}" r="11" fill="none" stroke="{col}" stroke-width="2"/>')
+            out.append(f'<circle class="now" cx="{x}" cy="{y}" r="11" fill="none" stroke="{c["text"]}" stroke-width="2"/>')
         out.append(f'<text x="{x}" y="{y + 44}" text-anchor="middle" font-family="{SERIF}" font-size="20" '
                    f'font-weight="500" fill="{c["text"]}">{name}</text>'
                    f'<text x="{x}" y="{y + 68}" text-anchor="middle" font-family="{MONO}" font-size="12" '
@@ -493,7 +494,7 @@ def evidence_ladder(theme):
                f'fill="{c["muted"]}">each step is a different kind of evidence</text>\n')
     out.append(f"<style>.prog{{animation:grow 6s ease-out infinite}}"
                f".now{{transform-box:fill-box;transform-origin:center;animation:now 2.4s ease-out infinite}}"
-               f"@keyframes grow{{0%{{stroke-dashoffset:{2 * dx}}}55%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:0}}}}"
+               f"@keyframes grow{{0%{{stroke-dashoffset:{now * dx}}}55%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:0}}}}"""
                f"@keyframes now{{0%{{opacity:.9;transform:scale(1)}}100%{{opacity:0;transform:scale(2.4)}}}}"
                f"{REDUCED}</style>\n</svg>\n")
     return "".join(out)
